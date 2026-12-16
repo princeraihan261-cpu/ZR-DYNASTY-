@@ -1,0 +1,311 @@
+<!DOCTYPE html> <html lang="bn"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>ROSE LIGHT - Online Shop</title> <style> * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; } body { background-color: #fdf8f9; color: #333; padding-bottom: 80px; } /* Header */ header { background: linear-gradient(135deg, #e11d48, #fb7185); color: white; padding: 18px 20px; text-align: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); } header h1 { font-size: 24px; letter-spacing: 2px; font-weight: bold; } header p { font-size: 12px; opacity: 0.9; margin-top: 3px; } /* Banner */ .banner { background-color: #ffe4e6; padding: 25px 20px; text-align: center; border-bottom: 1px solid #fecdd3; } .banner h2 { color: #be123c; font-size: 20px; margin-bottom: 8px; } .banner p { color: #881337; font-size: 14px; } /* Products Grid */ .container { max-width: 1000px; margin: 20px auto; padding: 0 15px; } .section-title { font-size: 18px; color: #be123c; margin-bottom: 15px; border-left: 4px solid #e11d48; padding-left: 10px; } .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; } .card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #ffe4e6; } .card img { width: 100%; height: 160px; object-fit: cover; background: #f3f4f6; } .card-body { padding: 12px; text-align: center; } .card-title { font-size: 15px; font-weight: 600; margin-bottom: 5px; color: #1f2937; } .card-price { font-size: 16px; font-weight: bold; color: #e11d48; margin-bottom: 10px; } .btn-add { background-color: #e11d48; color: white; border: none; padding: 8px 12px; width: 100%; border-radius: 6px; font-size: 14px; cursor: pointer; font-weight: 500; transition: 0.2s; } .btn-add:active { transform: scale(0.96); background-color: #be123c; } /* Floating Cart Button */ .floating-cart { position: fixed; bottom: 20px; right: 20px; background-color: #16a34a; color: white; padding: 14px 20px; border-radius: 50px; box-shadow: 0 4px 15px rgba(22, 163, 74, 0.4); cursor: pointer; font-weight: bold; font-size: 15px; display: flex; align-items: center; gap: 8px; z-index: 200; border: none; } /* Checkout Modal */ .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 300; justify-content: center; align-items: center; padding: 15px; } .modal-content { background: white; width: 100%; max-width: 450px; border-radius: 12px; padding: 20px; max-height: 90vh; overflow-y: auto; position: relative; } .close-btn { position: absolute; top: 15px; right: 18px; font-size: 24px; cursor: pointer; color: #666; } .modal h3 { color: #be123c; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; } .cart-items { margin-bottom: 15px; max-height: 150px; overflow-y: auto; } .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee; font-size: 14px; } .remove-item { color: red; cursor: pointer; font-weight: bold; margin-left: 10px; } .total-box { font-size: 17px; font-weight: bold; text-align: right; margin-bottom: 15px; color: #111; } .form-group { margin-bottom: 12px; } .form-group label { display: block; font-size: 13px; margin-bottom: 4px; font-weight: 600; color: #444; } .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; } .btn-whatsapp { background-color: #25D366; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; } </style> </head> <body> <header> <h1>ROSE LIGHT</h1> <p>সেরা মানের পণ্যের বিশ্বস্ত অনলাইন শপ</p> </header> <div class="banner"> <h2>স্বাগতম ROSE LIGHT-এ! ✨</h2> <p>আপনার পছন্দের পণ্যটি বেছে নিন এবং সহজেই অর্ডার করুন</p> </div> <div class="container"> <h3 class="section-title">আমাদের কালেকশন</h3> <div class="products" id="product-list"></div> </div> <button class="floating-cart" onclick="openCart()"> 🛒 কার্ট (<span id="cart-count">0</span>) </button> <!-- Checkout Modal --> <div class="modal" id="cartModal"> <div class="modal-content"> <span class="close-btn" onclick="closeCart()">&times;</span> <h3>আপনার অর্ডার বিবরণী</h3> <div class="cart-items" id="cart-items"></div> <div class="total-box">মোট বিল: ৳<span id="total-price">0</span></div> <div class="form-group"> <label>আপনার নাম *</label> <input type="text" id="cust-name" placeholder="সম্পূর্ণ নাম লিখুন" required> </div> <div class="form-group"> <label>মোবাইল নম্বর *</label> <input type="tel" id="cust-phone" placeholder="01XXXXXXXXX" required> </div> <div class="form-group"> <label>ডেলিভারি ঠিকানা *</label> <textarea id="cust-address" rows="2" placeholder="বাসা নং, রোড, এলাকা ও জেলার নাম" required></textarea> </div> <div class="form-group"> <label>পেমেন্ট মেথড</label> <select id="payment-method"> <option value="Cash on Delivery">Cash on Delivery (পণ্য হাতে পেয়ে টাকা)</option> <option value="bKash Send Money (01758425258)">bKash Send Money (01758425258)</option> </select> </div> <button class="btn-whatsapp" onclick="orderViaWhatsApp()">✅ WhatsApp-এ অর্ডার কনফার্ম করুন</button> </div> </div> <script> const WHATSAPP_NUMBER = "8801758425258"; const products = [ { id: 1, name: "প্রোডাক্ট ১ (নমুনা)", price: 550, img: "https://placeholder.com" }, { id: 2, name: "প্রোডাক্ট ২ (নমুনা)", price: 850, img: "https://placeholder.com" }, { id: 3, name: "প্রোডাক্ট ৩ (নমুনা)", price: 1200, img: "https://placeholder.com" }, { id: 4, name: "প্রোডাক্ট ৪ (নমুনা)", price: 450, img: "https://placeholder.com" } ]; let cart = []; const productList = document.getElementById('product-list'); products.forEach(p => { productList.innerHTML += ` <div class="card"> <img src="${p.img}" alt="${p.name}"> <div class="card-body"> <div class="card-title">${p.name}</div> <div class="card-price">৳${p.price}</div> <button class="btn-add" onclick="addToCart(${p.id})">+ কার্টে যোগ করুন</button> </div> </div> `; }); function addToCart(id) { const item = products.find(p => p.id === id); cart.push(item); updateCartUI(); alert(item.name + " কার্টে যোগ হয়েছে!"); } function removeFromCart(index) { cart.splice(index, 1); updateCartUI(); } function updateCartUI() { document.getElementById('cart-count').innerText = cart.length; const cartItemsDiv = document.getElementById('cart-items'); cartItemsDiv.innerHTML = ''; let total = 0; cart.forEach((item, index) => { total += item.price; cartItemsDiv.innerHTML += ` <div class="cart-item"> <span>${item.name} - ৳${item.price}</span> <span class="remove-item" onclick="removeFromCart(${index})">✕</span> </div> `; }); if (cart.length === 0) { cartItemsDiv.innerHTML = '<p style="color:#888; text-align:center;">আপনার কার্ট খালি!</p>'; } document.getElementById('total-price').innerText = total; } function openCart() { updateCartUI(); document.getElementById('cartModal').style.display = 'flex'; } function closeCart() { document.getElementById('cartModal').style.display = 'none'; } function orderViaWhatsApp() { if (cart.length === 0) { alert("দয়া করে আগে কার্টে প্রোডাক্ট যোগ করুন!"); return; } const name = document.getElementById('cust-name').value.trim(); const phone = document.getElementById('cust-phone').value.trim(); const address = document.getElementById('cust-address').value.trim(); const payment = document.getElementById('payment-method').value; if (!name || !phone || !address) { alert("দয়া করে আপনার নাম, মোবাইল নম্বর এবং ঠিকানা সঠিকভাবে দিন!"); return; } let orderText = `*নতুন অর্ডার - ROSE LIGHT*%0A%0A`; orderText += `*কাস্টমারের নাম:* ${name}%0A`; orderText += `*মোবাইল:* ${phone}%0A`; orderText += `*ঠিকানা:* ${address}%0A`; orderText += `*পেমেন্ট:* ${payment}%0A%0A`; 
+
+Use code with caution.
+
+orderText += *অর্ডারকৃত পণ্যসমূহ:*%0A;
+
+let total = 0;
+cart.forEach((item, i) => {
+orderText += ${i + 1}. ${item.name} - ৳${item.price}%0A;
+total += item.price;
+});
+
+orderText += %0A*সর্বমোট বিল: ৳${total}*;
+
+const url = https://wa.me{WHATSAPP_NUMBER}?text=${orderText};
+window.open(url, '_blank');
+}
+
+
+<!-- Upload Product / Video to Active Bar -->
+<div class="modal" id="uploadModal"><div class="modal-box"><span class="close-x" onclick="closeModal('uploadModal')">&times;</span><h3>➕ Upload to <span id="up-tier-name"></span></h3>
+<div class="f-group"><label>Owner Password *</label><input type="password" id="up-pass" placeholder="পাসওয়ার্ড দিন (01758)"></div>
+<div class="f-group"><label>প্রোডাক্টের নাম *</label><input type="text" id="up-name" placeholder="যেমন: Royal Luxury Jacket"></div>
+<div class="f-group"><label>দাম (টাকা) *</label><input type="number" id="up-price" placeholder="2500"></div>
+<div class="f-group"><label>ছবি অথবা ভিডিও সিলেক্ট করুন (Photo / Video) *</label><input type="file" id="up-media" accept="image/*,video/*"></div>
+<button class="btn-buy" onclick="saveUploadedItem()">আপলোড কনফার্ম করুন</button>
+</div></div>
+
+<!-- Owner Brand Edit & All Orders -->
+<div class="modal" id="ownerModal"><div class="modal-box"><span class="close-x" onclick="closeModal('ownerModal')">&times;</span><h3>👑 ZR DYNASTY Owner Panel</h3>
+<div class="f-group"><label>ব্র্যান্ডের নাম পরিবর্তন করুন:</label><input type="text" id="edit-brand-name" value="ZR DYNASTY"></div>
+<div class="f-group"><label>নতুন ব্র্যান্ড লোগো আপলোড করুন:</label><input type="file" id="edit-logo-file" accept="image/*" onchange="updateBrandLogo(event)"></div>
+<button class="btn-buy" onclick="saveBrandName()">নাম ও লোগো সেভ করুন</button>
+<hr style="border-color:#333;margin:14px 0">
+<h4 style="color:#facc15;margin-bottom:8px;font-size:14px">📋 All Orders (সকল কাস্টমারের অর্ডার):</h4>
+<div id="all-orders-box" style="max-height:180px;overflow-y:auto"></div>
+<hr style="border-color:#333;margin:14px 0">
+<h4 style="color:#facc15;margin-bottom:8px;font-size:14px">🗑️ বর্তমান বারের প্রোডাক্ট ডিলিট করুন:</h4>
+<div id="owner-prod-list"></div>
+</div></div>
+
+<!-- Mandatory Login Modal -->
+<div class="modal" id="loginModal"><div class="modal-box"><span class="close-x" onclick="closeModal('loginModal')">&times;</span><h3>🔐 অর্ডার করতে লগইন করুন</h3>
+<p style="font-size:12px;color:#ccc;margin-bottom:12px">লগইন ছাড়া পণ্য কেনা যাবে না। আপনার নাম এবং <b>Google (Gmail)</b> অথবা <b>মোবাইল নম্বর</b> দিয়ে লগইন করুন:</p>
+<div class="f-group"><label>আপনার নাম *</label><input type="text" id="log-name" placeholder="সম্পূর্ণ নাম লিখুন"></div>
+<div class="f-group"><label>Google (Gmail) অথবা মোবাইল নম্বর *</label><input type="text" id="log-contact" placeholder="example@gmail.com বা 01XXXXXXXXX"></div>
+<button class="btn-buy" onclick="doLogin()">Continue & Order</button>
+</div></div>
+
+<!-- Settings Modal -->
+<div class="modal" id="settingsModal"><div class="modal-box"><span class="close-x" onclick="closeModal('settingsModal')">&times;</span><h3>⚙️ ZR DYNASTY Settings</h3>
+<div id="user-info-bar" style="background:#0a0a0a;padding:10px;border-radius:8px;border:1px solid #333;margin-bottom:12px;font-size:13px"></div>
+<button class="btn-buy" style="margin-bottom:10px" onclick="closeModal('settingsModal');openCart()">🛒 আমার কার্ট দেখুন (<span id="set-cart-cnt">0</span>)</button>
+<h4 style="color:#facc15;font-size:14px;margin-bottom:6px">📦 আমার অর্ডারসমূহ (My Orders):</h4>
+<div id="my-orders-box" style="max-height:130px;overflow-y:auto;margin-bottom:12px"></div>
+
+<h4 style="color:#facc15;font-size:14px;margin-bottom:4px">👑 আমাদের সম্পর্কে (About ZR DYNASTY):</h4>
+<div class="about-box">আসসালামুয়ালাইকুম 
+আমাদের সাইট বা App এ স্বাগতম 
+আমাদের কম্পানির মালিক ২ জন আমরা best friend
+আমার ভবিষ্যৎ এর সেরা কালেকশন নিয়ে আসি জা আপনাকে premium feel দেবে মূলত আমাদের জামা কাপড় LUXURY মানুষ দের জন্য । আমার ভবিষ্যৎ আমরা সেরা । এখনই কিনুন পছন্দের LUXURY পন্য ।
+আসা করি আপনি LUXURY পছন্দ করেন । 
+Thanks The luxury mind people 
+We can't explain more 
+Our Product is 
+LUXURY. BRANDED. THE BEST QUALITY. YOU FEELING THE PREMIUM VIBE 
+So ODEAR Now</div>
+</div></div>
+
+<!-- Cart & Checkout Modal -->
+<div class="modal" id="cartModal"><div class="modal-box"><span class="close-x" onclick="closeModal('cartModal')">&times;</span><h3>🛒 অর্ডার কনফার্ম করুন</h3>
+<div id="cart-items-box" style="margin-bottom:10px;max-height:120px;overflow-y:auto"></div>
+<div style="font-size:12px;color:#4ade80;text-align:right">ডেলিভারি চার্জ (Any Place): +৳180</div>
+<div style="font-size:16px;font-weight:900;color:#facc15;text-align:right;margin-bottom:12px">সর্বমোট বিল: ৳<span id="grand-total">0</span></div>
+
+<div class="f-group"><label>সঠিক ১১ ডিজিটের মোবাইল নম্বর *</label><input type="tel" id="chk-phone" placeholder="01XXXXXXXXX"></div>
+<div class="f-group"><label>সম্পূর্ণ ডেলিভারি ঠিকানা *</label><textarea id="chk-address" rows="2" placeholder="বাসা নং, রোড, থানা ও জেলার নাম"></textarea></div>
+<div class="f-group"><label>পেমেন্ট মেথড সিলেক্ট করুন *</label>
+<select id="chk-payment">
+<option value="1. Payment with Bkash (01758425258)">1. Payment with Bkash (01758425258)</option>
+<option value="2. On hand payment (Cash on Delivery)">2. On hand payment</option>
+</select>
+<div class="trust-tag">" BOTHS ARE TRUSTED "</div>
+</div>
+<button class="btn-wa" onclick="placeFinalOrder()">✅ Confirm Order & Send WhatsApp</button>
+</div></div>
+
+<script>
+const OWNER_WA="8801758425258";
+const SIZES=['S','M','L','XL','XXL','3XL'];
+let activeTier='Poor';
+let selectedSizes={};
+let cart=[];
+let pendingBuyId=null;
+
+let items=JSON.parse(localStorage.getItem('zr_dynasty_v2'))||[
+{id:101,tier:'Poor',name:'Classic Cotton Tee',price:850,type:'image',src:'https://placehold.co'},
+{id:102,tier:'Co-Poor',name:'Premium Denim Jacket',price:6500,type:'image',src:'https://placehold.co'},
+{id:103,tier:'RICH',name:'Executive Blazer Suit',price:15500,type:'image',src:'https://placehold.co'},
+{id:104,tier:'LUXURY',name:'Royal Velvet Sherwani',price:35000,type:'image',src:'https://placehold.co'},
+{id:105,tier:'ULTRA LUXURY',name:'24K Gold Edition Watch',price:120000,type:'image',src:'https://placehold.co'}
+];
+
+window.onload=function(){loadBrand();renderGrid()};
+
+function openModal(id){document.getElementById(id).style.display='flex'}
+function closeModal(id){document.getElementById(id).style.display='none'}
+
+function selectTier(tier,el){
+activeTier=tier;
+document.querySelectorAll('.tier-bar').forEach(b=>b.classList.remove('active'));
+el.classList.add('active');
+document.getElementById('active-tier-label').innerText=`📦 ${tier} Collection`;
+renderGrid();
+}
+
+function renderGrid(){
+const grid=document.getElementById('product-grid');
+grid.innerHTML='';
+const filtered=items.filter(x=>x.tier===activeTier);
+if(!filtered.length){
+grid.innerHTML=`<p style="color:#888;grid-column:1/-1;text-align:center;padding:30px">${activeTier} অপশনে এখনো কোনো পণ্য আপলোড করা হয়নি।</p>`;
+return;
+}
+filtered.forEach(p=>{
+if(!selectedSizes[p.id])selectedSizes[p.id]='L';
+const mediaTag=p.type==='video'?`<video src="${p.src}" controls muted loop></video>`:`<img src="${p.src}" alt="${p.name}">`;
+grid.innerHTML+=`
+<div class="card">
+${mediaTag}
+<div class="card-body">
+<div class="card-title">${p.name}</div>
+<div class="card-price">৳${p.price.toLocaleString()}</div>
+<div class="del-charge">+ 180tk delivery charge any place</div>
+<div class="size-grid">${SIZES.map(s=>`<button class="sz-btn ${selectedSizes[p.id]===s?'active':''}" onclick="pickSize(${p.id},'${s}')">${s}</button>`).join('')}</div>
+<button class="btn-buy" onclick="clickBuy(${p.id})">🛒 BUY NOW</button>
+</div>
+</div>`;
+});
+}
+
+function pickSize(id,sz){selectedSizes[id]=sz;renderGrid()}
+
+function openUploadModal(){
+document.getElementById('up-tier-name').innerText=activeTier;
+openModal('uploadModal');
+}
+
+function saveUploadedItem(){
+const pass=document.getElementById('up-pass').value.trim();
+if(pass!=="01758"){alert("❌ ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।");return;}
+const name=document.getElementById('up-name').value.trim();
+const price=Number(document.getElementById('up-price').value);
+const file=document.getElementById('up-media').files[0];
+if(!name||!price||!file){alert("সব তথ্য এবং ছবি বা ভিডিও দিন!");return;}
+
+const isVideo=file.type.startsWith('video/');
+const reader=new FileReader();
+reader.onload=function(e){
+items.unshift({id:Date.now(),tier:activeTier,name:name,price:price,type:isVideo?'video':'image',src:e.target.result});
+try{
+localStorage.setItem('zr_dynasty_v2',JSON.stringify(items));
+}catch(err){alert("⚠️ ফাইলটি একটু বড় হওয়ায় সাময়িকভাবে যুক্ত হয়েছে।")}
+renderGrid();
+closeModal('uploadModal');
+document.getElementById('up-name').value='';
+document.getElementById('up-price').value='';
+document.getElementById('up-media').value='';
+alert(`✅ সফলভাবে শুধুমাত্র "${activeTier}" বারে যুক্ত হয়েছে!`);
+};
+reader.readAsDataURL(file);
+}
+
+function clickBuy(id){
+const user=JSON.parse(localStorage.getItem('zr_user_acc'));
+if(!user){pendingBuyId=id;openModal('loginModal');return;}
+addToCart(id);
+}
+
+function doLogin(){
+const name=document.getElementById('log-name').value.trim();
+const contact=document.getElementById('log-contact').value.trim();
+const isPhone=/^01[3-9]\d{8}$/.test(contact);
+const isGmail=contact.includes('@')&&contact.includes('.');
+if(!name||(!isPhone&&!isGmail)){
+alert("❌ সঠিক নাম এবং আসল Gmail অথবা ১১ ডিজিটের মোবাইল নম্বর দিন!");
+return;
+}
+localStorage.setItem('zr_user_acc',JSON.stringify({name,contact}));
+closeModal('loginModal');
+if(pendingBuyId){addToCart(pendingBuyId);pendingBuyId=null;}
+}
+
+function addToCart(id){
+const prod=items.find(x=>x.id===id);
+cart.push({...prod,size:selectedSizes[id]||'L'});
+document.getElementById('cart-count').innerText=cart.length;
+openCart();
+}
+
+function openCart(){
+const user=JSON.parse(localStorage.getItem('zr_user_acc'));
+if(!user){openModal('loginModal');return;}
+const box=document.getElementById('cart-items-box');
+box.innerHTML='';
+let sub=0;
+cart.forEach((c,i)=>{
+sub+=c.price;
+box.innerHTML+=`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #333;font-size:12px"><span>${c.name} [${c.size}] - ৳${c.price.toLocaleString()}</span><span style="color:#ef4444;cursor:pointer" onclick="cart.splice(${i},1);openCart()">✕</span></div>`;
+});
+document.getElementById('cart-count').innerText=cart.length;
+document.getElementById('grand-total').innerText=cart.length?(sub+180).toLocaleString():0;
+if(user.contact.startsWith('01'))document.getElementById('chk-phone').value=user.contact;
+openModal('cartModal');
+}
+
+function placeFinalOrder(){
+if(!cart.length){alert("আপনার কার্ট খালি!");return;}
+const user=JSON.parse(localStorage.getItem('zr_user_acc'));
+const phone=document.getElementById('chk-phone').value.trim();
+const addr=document.getElementById('chk-address').value.trim();
+const pay=document.getElementById('chk-payment').value;
+
+if(!/^01[3-9]\d{8}$/.test(phone)){
+alert("❌ ভুল নম্বর! মজা করার জন্য ভুল নম্বর দিলে অর্ডার হবে না। সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।");
+return;
+}
+if(addr.length<8){
+alert("❌ দয়া করে আপনার সম্পূর্ণ ও সঠিক ঠিকানা লিখুন!");
+return;
+}
+
+let sub=0,list=[];
+let waMsg=`*👑 NEW ORDER - ZR DYNASTY*%0A%0A*Customer:* ${user.name}%0A*Login ID:* ${user.contact}%0A*Phone:* ${phone}%0A*Address:* ${addr}%0A*Payment:* ${pay}%0A%0A*Items:*%0A`;
+cart.forEach((c,i)=>{
+waMsg+=`${i+1}. ${c.name} [${c.tier} | Size: ${c.size}] - ৳${c.price}%0A`;
+list.push(`${c.name} (${c.size})`);
+sub+=c.price;
+});
+const total=sub+180;
+waMsg+=`%0A*Delivery Charge:* ৳180%0A*Total Bill:* ৳${total}`;
+
+const allOrders=JSON.parse(localStorage.getItem('zr_all_orders'))||[];
+allOrders.unshift({id:'ZR-'+Math.floor(1000+Math.random()*9000),user:user.name,contact:user.contact,phone,addr,pay,items:list.join(', '),total,date:new Date().toLocaleDateString('bn-BD')});
+localStorage.setItem('zr_all_orders',JSON.stringify(allOrders));
+
+cart=[];
+document.getElementById('cart-count').innerText=0;
+closeModal('cartModal');
+alert("🎉 আপনার অর্ডারটি ওয়েবসাইটে কনফার্ম হয়েছে! এখন WhatsApp-এ পাঠানো হচ্ছে।");
+window.open("https://wa.me" + OWNER_WA + "?text=" + waMsg,"_blank");
+}
+
+function openSettings(){
+const user=JSON.parse(localStorage.getItem('zr_user_acc'));
+document.getElementById('set-cart-cnt').innerText=cart.length;
+const infoBar=document.getElementById('user-info-bar');
+const myBox=document.getElementById('my-orders-box');
+const allOrders=JSON.parse(localStorage.getItem('zr_all_orders'))||[];
+
+if(user){
+infoBar.innerHTML=`👤 <b>${user.name}</b> (${user.contact}) <button onclick="logoutAcc()" style="float:right;background:#dc2626;color:#fff;border:none;padding:2px 8px;border-radius:4px;font-size:11px">Logout</button>`;
+const mine=allOrders.filter(o=>o.contact===user.contact);
+myBox.innerHTML=mine.length?mine.map(o=>`<div class="order-item"><b>ID: ${o.id}</b> | ৳${o.total.toLocaleString()}<br>${o.items}<br><span style="color:#4ade80">Status: Confirmed (${o.date})</span></div>`).join(''):'<p style="color:#888;font-size:12px">আপনার কোনো অর্ডার নেই।</p>';
+}else{
+infoBar.innerHTML=`আপনি লগইন করেননি <button onclick="closeModal('settingsModal');openModal('loginModal')" style="float:right;background:#facc15;color:#000;border:none;padding:3px 10px;border-radius:4px;font-weight:bold;font-size:11px">Login</button>`;
+myBox.innerHTML='<p style="color:#888;font-size:12px">অর্ডার দেখতে আগে লগইন করুন।</p>';
+}
+openModal('settingsModal');
+}
+
+function logoutAcc(){localStorage.removeItem('zr_user_acc');closeModal('settingsModal');alert("লগআউট সম্পন্ন হয়েছে।")}
+
+function openOwnerEdit(){
+const pass=prompt("👑 Owner Password দিন (01758):");
+if(pass!=="01758")return;
+const allOrders=JSON.parse(localStorage.getItem('zr_all_orders'))||[];
+document.getElementById('all-orders-box').innerHTML=allOrders.length?allOrders.map(o=>`<div class="order-item"><b>${o.id}</b> - ${o.user} (${o.phone})<br>ঠিকানা: ${o.addr}<br>পণ্য: ${o.items} | <b>৳${o.total.toLocaleString()}</b> (${o.pay})</div>`).join(''):'<p style="color:#888;font-size:12px">এখনো কোনো অর্ডার আসেনি।</p>';
+
+const tierItems=items.filter(x=>x.tier===activeTier);
+document.getElementById('owner-prod-list').innerHTML=tierItems.map(p=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #333;font-size:12px"><span>${p.name} (৳${p.price.toLocaleString()})</span><button class="btn-red" onclick="delItem(${p.id})">Delete</button></div>`).join('');
+openModal('ownerModal');
+}
+
+function delItem(id){items=items.filter(x=>x.id!==id);localStorage.setItem('zr_dynasty_v2',JSON.stringify(items));renderGrid();closeModal('ownerModal')}
+
+function updateBrandLogo(e){
+const f=e.target.files[0];
+if(!f)return;
+const r=new FileReader();
+r.onload=function(ev){localStorage.setItem('zr_custom_logo',ev.target.result);loadBrand();alert("✅ লোগো আপডেট হয়েছে!")};
+r.readAsDataURL(f);
+}
+
+function saveBrandName(){
+const nm=document.getElementById('edit-brand-name').value.trim()||"ZR DYNASTY";
+localStorage.setItem('zr_custom_name',nm);
+loadBrand();
+alert("✅ ব্র্যান্ডের নাম সেভ হয়েছে!");
+}
+
+function loadBrand(){
+const lg=localStorage.getItem('zr_custom_logo');
+const nm=localStorage.getItem('zr_custom_name')||"ZR DYNASTY";
+document.getElementById('brand-view').innerText=nm;
+document.getElementById('edit-brand-name').value=nm;
+if(lg)document.getElementById('logo-view').innerHTML=`<img src="${lg}" alt="Logo">`;
+}
+</script>
+</body>
+</html>
